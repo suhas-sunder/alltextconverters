@@ -507,7 +507,7 @@ G5–G7 from the main inventory above still stand, with G5 now resolved: zero re
 R02 and R03 first — they fix delivery and correctness that any reviewer or crawler encounters.
 Then R04 + R08 together, since they are the content-quality half and R08 completes R04. Then
 R07 for tool substance, R05 for page weight, and R01 + R06 for security, which are
-user-invisible and can ride any window. R06 depends on nothing but R05's position in the chain
+user-invisible and can ride any window. **That ordering is SUPERSEDED — see §B1 and §C2; security publishes first.** R06 depends on nothing but R05's position in the chain
 and can be rebased independently.
 
 **Do not request AdSense re-review until the content and delivery changes are actually live and
@@ -694,3 +694,151 @@ JSON array, Python list), strip bullets and numbering on input, an explicit mult
 selector, grapheme-cluster display on the counters, and a Unicode normalization selector. Each
 needs a demand check before it earns a control, let alone a route. The in-place-overwrite
 redesign for the two comma tools is the largest single piece of deferred UX work.
+
+
+---
+
+# Session 4 addendum — 2026-12-12 (continuation)
+
+## C1. One active inventory, and how the old identifiers map
+
+The R01–R21 calendar identifiers, the R01–R08 candidate identifiers and the A–F package
+identifiers all refer to overlapping work, which has caused real confusion. **The A–F packages
+plus the TOOL-* candidates below are the only active release inventory.** Everything else is
+historical evidence.
+
+| Active package | Absorbs candidate | Which old calendar rows it covers |
+|---|---|---|
+| **A** security | R01 + R06 | R01 Dec 14 (#42 = #4+#39), plus the react-router/dompurify work that had no calendar row |
+| **B** routing | R02 + R03 | R02 Dec 21 (#7), R03 Dec 28 (#3) |
+| **C** editorial | R04 + R08 | the "applicable #68" portions of R06 Jan 18 and R21 May 3 |
+| **D** tooling | R05 + R07 | R04 Jan 4 (#6, partially — #5 not included), R05 Jan 11 (#11/#15/#10, partially) |
+| **E** comma-list | new | R06 Jan 18 (#8/#14/#2) |
+| **F** byte limit | new | R07 Jan 25 (#9, partially — #38 worker not included) |
+| **TOOL-19/45/47/48/49/50/53/54/57** | new | R12–R19 rows for those tools |
+
+Calendar rows **not** yet covered by any package: R08 (#24 Unicode print, #38 counter worker),
+R09 (#17/#29/#52 table workspace), R10 (#26/#34/#35 JSON Lines), R11 (#18/#56 reversible
+recipes), R13 (#30 Markdown tables, #23 finder), R20 (#58 document import), R21 (#55 directory).
+
+## C2. The cumulative chain is validated, not just the isolated trees
+
+Isolated-tree validation does not establish cumulative compatibility, so the chain was built
+from isolated per-package deltas and validated at every step on Node v22.23.5.
+
+| Step | SHA | Files | Invariants held | Tests |
+|---|---|---|---|---|
+| A | `3062a6a` | 4 | 9 | 41 + 5 |
+| A+B | `445363e` | 83 | 16 | 44 + 5 |
+| A+B+C | `ffcba03` | 89 | 18 | 44 + 5 |
+| A+B+C+D | `882171a` | 11 | 26 | 74 + 5 |
+| A+B+C+D+E | `907352f` | 7 | 32 | 92 + 5 |
+| **A+B+C+D+E+F** | `c09ec31` | 3 | **35** | **99 + 5** |
+
+Branch `release/CHAIN`. Zero conflicts at every step and zero invariant failures. The
+invariant suite asserts that each earlier package's guarantee survives: A's dependency versions
+(including react pinned at 19.2.8 and mammoth at 1.12.0, so no silent bump), B's missing
+loop-rule plus slashed aliases and an all-canonical sitemap, C's zero developer-facing copy and
+no runtime robots mutation, D's trailing-record guard and expression-container option values and
+optimised logo, E's shared list helpers, and F's byte-based-only presets.
+
+On the chain head: sitemap/canonical/link reconciliation **PASS**, 0 rendered
+implementation-language occurrences in visible text and JSON-LD, the candidate's own
+`verify-hosted-urls.mjs` passing all 22 assertions through the ground-truthed host
+emulator, and `npm audit` 0 total / 0 production-only.
+
+Two harness bugs of my own were caught here and are worth recording, because both would have
+produced a false pass. A `git apply | grep` pipeline made the loop test grep's exit status
+instead of apply's, so **Package B silently never applied** while the run reported success — the
+invariant assertions caught it. And the build regenerates `public/sitemap.xml`, so the tree
+must be restored to HEAD between deltas or the next patch cannot apply.
+
+## C3. Nine advanced tools extracted, each independently releasable
+
+| PR | Candidate SHA | New route | Files | noindex | in sitemap | ad slots | reachable | tests |
+|---|---|---|---|---|---|---|---|---|
+| #19 | `6b87ae3057c8` | /batch-text-files/ | 13 | yes | no | 0 | yes | 102 |
+| #45 | `01b7524e7afb` | /compare-two-lists/ | 11 | yes | no | 0 | yes | 107 |
+| #47 | `d316f214f262` | /text-diff/ | 16 | yes | no | 0 | yes | 106 |
+| #48 | `213968a662c8` | /url-query-builder/ | 11 | yes | no | 0 | yes | 125 |
+| #49 | `1156019d7014` | /unicode-inspector/ | 11 | yes | no | 0 | yes | 105 |
+| #50 | `6f029b25c6b2` | /json-formatter/ | 11 | yes | no | 0 | yes | 106 |
+| #53 | `4918adaf778e` | /file-base64-converter/ | 12 | yes | no | 0 | yes | 106 |
+| #54 | `e751514bbfc5` | /html-markdown-converter/ | 14 | yes | no | 0 | yes | 106 |
+| #57 | `61efc5a21f17` | /xml-formatter/ | 11 | yes | no | 0 | yes | 106 |
+
+Branches `release/TOOL-<pr>`, each one commit on the A+B+C+D+E+F head. Every one: route
+inventory 51 → 52 documents, **sitemap unchanged at 48**, `noindex,follow` present, zero ad
+placements on the staged tool, reachable from an existing page so it is not orphaned, and 0
+advisories.
+
+### Why wholesale patch application does not work here, and what does
+Each tool branch carries its **whole integration lineage** in the shared registry and test
+files. Taking those files wholesale imports references to sibling tools that are not in the
+target tree: #45's copy of `tests/text-tools.static.test.mjs` imports the behaviour tests
+for table-workspace, batch-text and markdown-table, none of which exist on the chain, so the
+suite fails to load. Three approaches were tried and two were wrong:
+
+1. Cumulative `git apply --3way` of all tools: the twelve tools all edit the same four
+   registry files, so they conflict pairwise once the first lands.
+2. Automatic additive conflict resolution: safe for list registries, but a naive union of a
+   **component JSX** conflict produced unbalanced tags in #58, and a route-reference heuristic
+   deleted legitimate tests (a negative assertion about absent alias paths, and one referencing
+   `build/client/assets/`). Both were reverted.
+3. **Surgical extraction, which works**: copy the tool's new files verbatim, then re-derive only
+   its own one-line additions to each shared registry, append only its own static-build test
+   block, and apply non-registry modifications (a sibling route gaining a discovery link)
+   directly. Nothing from the lineage comes along.
+
+Two per-tool gaps the method surfaced and fixed: #47 imports
+`docs/licenses/jsdiff.txt` for library attribution, which sits outside an
+`app public scripts tests` pathspec; and #54's page linked to
+`/markdown-table-converter/`, an absent sibling — the static test caught exactly the leak
+it exists to catch. The dangling sentence was removed while keeping the useful
+`/html-to-text/` link in the same paragraph.
+
+Three tools need new dependencies, which is why they could not ride an app-only delta:
+#19 `fflate`, #47 `diff`, #54 `markdown-it` + `turndown` + types. All were
+installed against Package A's lockfile and all three candidates still report 0 advisories.
+
+## C4. Eight items deferred, with the exact blocker
+
+Not "remaining to be extracted" in the abstract — each has a diagnosed cause:
+
+| PR | Blocker |
+|---|---|
+| #23 tool finder | `NavBar.tsx` conflict; component JSX, so additive auto-resolution is unsafe. Needs manual merge. |
+| #30 Markdown table | validate failure not yet diagnosed per-tool |
+| #46 CSV/JSON | `app/client/text/csv.ts` conflicts with Package D's CSV work; needs deliberate resolution preserving D's trailing-record guard and spreadsheet helper |
+| #55 task directory | NavBar/Footer/site-config navigation-registry conflict |
+| #58 document extraction | `CounterToolCard.tsx` and `home/TextToolCard.tsx` JSX conflict with Packages D and F |
+| #61 CSV/JSON worker | requires #46 |
+| #63 XML worker | requires #57, which is now extracted — this is the next one to do |
+| #64 parser budget | requires the #17 table workspace, which is not extracted |
+
+## C5. Deferred work this session did not reach
+
+Honest list, so it is not mistaken for done: the in-place-overwrite refactor of the two comma
+tools (Wave One) remains open; Waves Two and Four (the #17/#29/#52 table workspace and the
+#12/#36/#18/#56 cleanup system) were not started; the #38 counter worker and #24 Unicode print
+are not extracted; the case-converter quality review (Wave Five) was not performed; and the
+competitor-derived capabilities in Wave Eight were not implemented. The nine extracted tools
+have **not** had the per-tool deep functional acceptance of §12 — they pass their own behaviour
+and browser suites plus the static gates, which is not the same thing.
+
+## C6. Status
+
+| State | Items |
+|---|---|
+| **BUILT + LOCALLY VALIDATED** | Packages A–F, the A→A+B+C+D+E+F chain, and 9 TOOL-* candidates, all on Node v22.23.5 with clean `npm ci` |
+| **PUSHED** | documentation only |
+| **HOSTED VALIDATED** | **nothing** |
+| **APPROVED / PUBLISHED / LIVE VERIFIED** | nothing |
+| **BLOCKED — owner** | hosted preview, push authority, AdSense re-review, ad activation, any index promotion |
+
+### Hosted acceptance, revised
+The routing-preview target should be the **cumulative A+B head `445363e`**, not the isolated
+Package B tree — that is what would actually be published. Command once authorised:
+`node scripts/verify-hosted-urls.mjs <preview-url>`. The nine tool candidates add no
+routing rules and no sitemap entries, so they do not each need a preview; their staged routes
+are noindex and unreferenced by the sitemap.
