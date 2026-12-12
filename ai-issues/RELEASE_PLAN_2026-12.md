@@ -4,6 +4,22 @@ Status: PROPOSED / NO PRODUCTION OR SCHEDULING AUTHORIZATION. Active successor t
 ## Immediate parallel work (now)
 A1 first-party analytics and protected URLs; A2 confirmed low-value-content remediation and live audit; A3 independent candidate preparation. A verified ownership/access failure or material security issue can be a narrow expedited owner-approved release independent of the calendar. No reason to wait until summer to make the live site reviewable. Bring existing-route trust, tool and copy fixes forward; split final editorial patch into applicable portions and later features. AdSense review itself is an owner/account decision; no guaranteed acceptance. Keep ads disabled.
 
+## Candidate status (updated December 12, 2026)
+Eight candidates are built and locally validated; see [VALIDATED_RELEASE_INVENTORY_2026-12-12.md](VALIDATED_RELEASE_INVENTORY_2026-12-12.md) for manifests, measurements and gates. All are +0 indexable URLs. Nothing is pushed, deployed or hosted-validated.
+
+| ID | SHA | Scope |
+|---|---|---|
+| R01 | `181bbc906c83` | pdfjs / xmldom / dompurify advisories (#42 = #4+#39) |
+| R02 | `b2b4249c6133` | one canonical URL per tool, real 404 (#7) |
+| R03 | `50114ee2e395` | two hydration defects, three text-fidelity bugs (#3) |
+| R04 | `5f320c0ec252` | developer-facing copy, visible text and JSON-LD |
+| R05 | `dd8bf90af8ed` | −436 KB per page, counter PDF pagination, file-read race (#6) |
+| R06 | `9cc79aa69c3d` | react-router 8.5.4 + dompurify 3.5.1 → **zero advisories** |
+| R07 | `41d3c0f5ae0d` | three real CSV defects + competitor-parity options |
+| R08 | `80d7363` | twenty developer passages R04's pattern check missed |
+
+Recommended publication order for approval remediation: R02 and R03 (delivery and correctness a crawler hits), then R04 with R08 (content quality; R08 completes R04), then R07 (tool substance), R05 (page weight), and R01 with R06 (security, user-invisible, any window). Security no longer has residual advisories.
+
 ## P0 approval-remediation lane (updated December 12)
 The AdSense category is confirmed. [Low-value-content remediation](ADSENSE_LOW_VALUE_REMEDIATION_2026-12.md) controls the quality gate. Dates below remain provisional, not a reason to delay verified existing-route repairs. Prepare R01–R07 in parallel where independent; after prerequisites and exact acceptance, bring useful current-route editorial fixes, tool differentiation and Byte Counter/table/list/JSON usability forward in coherent zero-new-indexable increments. Owner can approve accelerated windows when justified, with scoped smoke/rollback and observation; never merge #69 wholesale. Do not make re-review contingent on completing all later new tools or inventing a traffic/word-count threshold. Re-review only after material live improvements and owner approval. The remaining calendar is subordinate to actual demand and the approval evidence.
 

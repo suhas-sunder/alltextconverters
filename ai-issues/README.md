@@ -1,6 +1,8 @@
 # AllTextConverters — AI issues and release planning
 
 ## Active handoff (updated December 12, 2026)
+- **[Validated release inventory](VALIDATED_RELEASE_INVENTORY_2026-12-12.md)** — eight staged, locally validated candidates R01–R08 with exact SHAs, measured before/after evidence, the LV1 duplication and thinness measurements, disposition of all 69 open PRs, and the owner gates. Nothing pushed, nothing deployed, no hosted preview.
+- **[Client-side architecture and hosting constraints](CLIENT_SIDE_ARCHITECTURE.md)** — binding browser-local processing and free-plan requirements.
 - **[P0 AdSense low-value-content remediation](ADSENSE_LOW_VALUE_REMEDIATION_2026-12.md)** — confirmed rejection category; differentiated tool quality, live maintenance, legitimate demand and owner re-review gate. This is the first commercial priority.
 - **[Remaining buildout and commercial readiness](REMAINING_BUILDOUT_2026-12.md)** — start here. Actual outstanding engineering, private analytics, AdSense diagnosis, quality acceptance, staged work reuse, research and owner gates.
 - **[Rolling release plan](RELEASE_PLAN_2026-12.md)** — supersedes older provisional calendars; scope/dependencies, early quality fixes, separate indexing and advertising gates.
