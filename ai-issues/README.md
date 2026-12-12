@@ -1,6 +1,7 @@
 # AllTextConverters — AI issues and release planning
 
-## Active handoff (December 11, 2026)
+## Active handoff (updated December 12, 2026)
+- **[P0 AdSense low-value-content remediation](ADSENSE_LOW_VALUE_REMEDIATION_2026-12.md)** — confirmed rejection category; differentiated tool quality, live maintenance, legitimate demand and owner re-review gate. This is the first commercial priority.
 - **[Remaining buildout and commercial readiness](REMAINING_BUILDOUT_2026-12.md)** — start here. Actual outstanding engineering, private analytics, AdSense diagnosis, quality acceptance, staged work reuse, research and owner gates.
 - **[Rolling release plan](RELEASE_PLAN_2026-12.md)** — supersedes older provisional calendars; scope/dependencies, early quality fixes, separate indexing and advertising gates.
 - **[Protected ad placeholder safety rule](AD-PLACEHOLDER-SAFETY.md)** — binding owner directive.
