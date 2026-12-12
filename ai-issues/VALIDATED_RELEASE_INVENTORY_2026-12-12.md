@@ -513,3 +513,184 @@ and can be rebased independently.
 **Do not request AdSense re-review until the content and delivery changes are actually live and
 verified on production.** Staged branches are not evidence of a maintained site, and the brief
 is explicit that the review request is the owner's decision, not an agent's.
+
+---
+
+# Session 3 addendum — 2026-12-12 (continuation)
+
+Four publication packages reconstructed from isolated deltas, two new feature packages, and a
+correction that cancels a workstream. Everything below is **BUILT and LOCALLY VALIDATED only**.
+Nothing pushed except this documentation. Production is still the 2026-10-15 deploy
+`6ad02cf1071723e19c0b2ecd`.
+
+## B1. Release priority corrected
+
+My previous handoff recommended publishing security last because it is invisible to visitors.
+**That reasoning was wrong and is withdrawn.** Priority follows exposure and risk, not whether a
+visitor notices. The pdfjs advisory is arbitrary JavaScript execution on opening a malicious
+PDF, in a feature that accepts visitor-supplied PDFs; the react-router ReDoS is reachable from a
+crafted link in the visitor's own browser because route matching runs client-side in Framework
+mode. Security is now **first**.
+
+## B2. Publication packages, built from isolated deltas
+
+R01–R08 are sequentially banked, so combining their SHAs does **not** yield an isolated release.
+Each package below was constructed by extracting the per-candidate delta and applying it to
+current main with `git apply --3way --index`, then validated as its own tree on Node v22.23.5.
+
+| Package | SHA | Contents | Sources | Tests | Advisories |
+|---|---|---|---|---|---|
+| **A** security | `2f490f3028fc` | pdfjs 6.5.438, react-router 8.5.4, dompurify 3.5.1, xmldom 0.8.15, mammoth alias | R01 + R06 | 41 + 5 | **0 / 0** |
+| **B** routing | `d2233cd41edc` | one canonical URL per tool, real 404, 1-hop legacy aliases, hydration, text fidelity | R02 + R03 | 44 + 5 | — |
+| **C** editorial | `4e8381be50b6` | developer-facing copy removed from visible text and FAQPage JSON-LD | R04 + R08 | 41 + 5 | — |
+| **D** tooling | `31bc70021ba7` | −436 KB/page, counter PDF pagination, file-read race, three CSV defects | R05 + R07 | 71 + 5 | — |
+| **E** comma-list | `dfce4f30a74d` | the three comma routes differentiated by the job each does | new | 92 + 5 | — |
+| **F** byte limit | `4cc64782cc37` | byte-limit checker on /byte-counter/ | new | 99 + 5 | — |
+
+Branches: `release/PKG-A-security`, `-B-routing`, `-C-editorial`, `-D-tooling`,
+`release/PKG-E-commalist-final`, `release/PKG-F-bytecounter`. **+0 indexable URLs in every one.**
+
+Independence was verified, not assumed. Three checks that each caught a real composition risk:
+- **A**: R01 and R06 both touch package.json and package-lock.json. They compose because
+  R02–R05 touch no dependency file. Audits were re-measured on the resulting tree rather than
+  inherited: 0 total, 0 production-only.
+- **B**: R02's delta was authored on top of R01 and both touch
+  `tests/static-build.test.mjs`. The composed tree correctly keeps main's pre-alias
+  `mammoth.browser` assertion, carries R02's 12 canonical assertions, contains none of R01's
+  runtime-string assertion, and has no mammoth alias in `vite.config.ts`.
+- **D**: R07's delta was authored on top of R06 and touches package.json. After application the
+  only change is the test-script line; none of Package A's dependency bumps leaked in.
+- **C**: confirmed the composed tree still contains the two nested-`<p>` blocks, because that
+  fix belongs to Package B. Composing C without B does not silently absorb B's work.
+
+Package B's routing contract was re-verified on its own tree: 48/48 sitemap URLs map to a
+prerendered file, 0 non-canonical, 0 canonical/og:url mismatches, 0 internal links costing a
+redirect hop, and the candidate's own `verify-hosted-urls.mjs` passes all 22 assertions through
+the previously ground-truthed host emulator.
+
+### Recommended order
+**A → B → C → D**, then E and F. A first on risk. B second because any crawler or reviewer meets
+the URL contract before it meets content. C third so a reviewer arriving on a corrected URL also
+reads corrected copy. D, E, F are tool substance and can follow at a comfortable pace.
+
+## B3. The mobile CTR collapse was a measurement artifact — workstream cancelled
+
+**This corrects §A3 of the previous addendum and §1.3 of the private report.** I reported mobile
+CTR falling 2.98% → 0.76% and offered page payload as a hypothesis. Daily device data shows that
+framing was wrong.
+
+There is a structural break on **2026-11-26**. Before it, mobile ran 25–88 impressions/day at
+average position 9.5–17.4. After it, 105–486 impressions/day at position 19.9–40.8. Impressions
+jumped 3–5× and position collapsed from ~12 to ~30 simultaneously.
+
+**Mobile clicks did not fall across the break**: 14 clicks in the 15 days before (0.93/day), 13
+in the 13 days after (1.00/day). The CTR change is denominator inflation — roughly 2,100 extra
+impressions at around position 30, where click probability is near zero by construction. The
+55 → 27 figure straddles the break and conflates two separate events.
+
+The expansion spans nearly every route at once (/json-to-text/ +357 impressions,
+/text-cleaner/ +232, /text-to-comma-separated-list/ +139, and so on) with clicks flat. And
+`release_events` records exactly one production deploy in the window — **2026-10-15** — so the
+break happened with **zero site changes**.
+
+Consequences, stated plainly:
+1. **Do not justify mobile UI work with this CTR number.** Mobile UX work keeps independent
+   merit as product quality and should be argued at its own priority, not as CTR recovery.
+2. **Do not read the position move as a ranking loss on existing terms.** Impression-weighted
+   position is query-mix sensitive and the mix changed sharply.
+3. **Monitor rather than react.** Compare settled windows that sit wholly after 2026-11-26.
+   Windows straddling it — including the headline 28-day comparison — are misleading.
+4. Package D's −436 KB stands on its own merits and is not credited with fixing this metric.
+
+A search-side change in query matching is the plausible mechanism, consistent with the
+all-routes pattern and the absence of deploys. Google's actual mechanism is **unknown** and not
+knowable from this archive.
+
+## B4. Package E — the comma-list family, differentiated by job
+
+2,295 impressions to 9 clicks across the three routes; the query "comma separated list" alone
+holds 153 impressions at position 13.3 with zero clicks.
+
+Reading the engines rather than the page text found the real problem.
+`/text-to-comma-separated-list/` already had five options. `/list-to-comma-separated/` had
+exactly **one** (`spaceAfterComma`), making it a strict functional subset of the first with the
+split mode fixed to lines. `/comma-separated-to-list/` had exactly **one** (a delimiter). Two of
+three routes were one-setting pages — a far better explanation of thin value than text
+similarity was.
+
+They are **not** consolidated; the earlier measurements argue against it. Each now owns a side
+of the task:
+- `/comma-separated-to-list/` owns the **split**: delimiter with auto-detect, trim, keep-empty,
+  dedupe, sort, and plain/numbered/bulleted output. It already used the shared RFC 4180 parser,
+  so a delimiter inside quotes was already safe; that is now stated on the page and the result
+  reports how many values quoting protected. A malformed quote previously vanished silently —
+  the error is now shown.
+- `/list-to-comma-separated/` owns the **join**: separator choice, quote style including single
+  quotes for a SQL `IN` list, trim, keep-blanks, dedupe, sort, and a line reporting lines read,
+  blanks removed and duplicates removed. It never emits a trailing separator or empty entry by
+  default, the most common complaint in the competitor research.
+- `/text-to-comma-separated-list/` keeps flexible **input detection**.
+
+New shared helpers in `list-core.ts` (`quoteListItem`, `joinListItems`, `shapeListOutput`,
+`refineListItems`) give every list tool one join and one cleanup path instead of divergent copies.
+
+**Known limitation, recorded rather than half-fixed:** both tools convert in place —
+`convertNow` calls `setInput(output)`, overwriting the visitor's original list. That is why
+neither can convert live the way the CSV pair now does. Separating input from output means
+restructuring two components that also carry file upload, PDF export and ad slots, so it is a
+follow-up proposal, not something to leave half-done.
+
+## B5. Package F — byte-limit checker
+
+§10's asks were largely already met and that is worth stating rather than papering over: UTF-8
+bytes is already the first primary metric on that route, visible characters, code points and
+UTF-16 code units sit beside it, and the advanced panel already explains the units are distinct.
+
+The real gap was that the tool counted but never compared. It now offers an optional limit —
+type a byte count or pick a preset — and reports used against limit, remaining or overage, a
+percentage and a bar. Opt-in, and rendered only on `/byte-counter/`; verified absent from
+`/word-counter/` and `/character-counter/`.
+
+Presets are **byte-based only**: 255 B, 1 KiB, 4 KiB, 64 KiB, 256 KiB, 1 MiB. SMS (160 GSM-7 /
+70 UCS-2) and tweet (280) limits were considered and **deliberately excluded** because those are
+character limits; offering them in a byte budget would conflate the two units this tool exists
+to keep apart. A test asserts no preset equals 160, 70 or 280 so it cannot drift back in. No
+vendor-specific figure is asserted, because none could be verified from here.
+
+## B6. Test growth and honest limits
+
+74 → 99 behaviour/source tests this session, plus the 5 static-build checks throughout.
+New suites: `comma-list.behavior.test.mjs` (25 cases covering the shared helpers, both comma
+routes and the byte budget).
+
+Two of my own test expectations were wrong and were corrected **against observed behaviour,
+not the reverse**: `joinListItems` retains the separator at a row break so wrapped output stays
+one valid list, and `quote: "double"` quotes every item rather than only those needing it. Both
+are now asserted explicitly and documented at the source.
+
+## B7. Status
+
+| State | Items |
+|---|---|
+| **BUILT + LOCALLY VALIDATED** | Packages A–F and candidates R01–R08, Node v22.23.5, clean `npm ci`, 99 + 5 tests, production build |
+| **PUSHED** | documentation only |
+| **HOSTED VALIDATED** | **nothing — no preview built; build minutes not authorised** |
+| **APPROVED / PUBLISHED / LIVE VERIFIED** | nothing |
+| **BLOCKED — owner** | hosted preview, push authority, AdSense re-review, CMP and ad activation, index pilots |
+
+### Minimal hosted acceptance plan
+Only **Package B** genuinely needs a real host: it is the only package whose behaviour depends
+on Netlify's redirect engine and 404 handling, which a local emulator can model but not prove.
+One preview of Package B, verified with `scripts/verify-hosted-urls.mjs`, answers the questions
+the emulator cannot. A, C, D, E and F change no routing and are fully covered by local
+production-mode builds and tests. Existing immutable previews are **not** reusable as acceptance
+for any of these, because none was built from these SHAs.
+
+### Remaining justified development, not yet built
+Staged advanced tools (#19, #30, #45–#50, #53–#58 and the #61–#64 follow-ups) remain to be
+extracted as independent deltas and would stay noindex pending a separate owner decision. From
+the competitor survey: items-per-row with a row prefix in the UI, output-shape presets (SQL `IN`,
+JSON array, Python list), strip bullets and numbering on input, an explicit multiline-cell policy
+selector, grapheme-cluster display on the counters, and a Unicode normalization selector. Each
+needs a demand check before it earns a control, let alone a route. The in-place-overwrite
+redesign for the two comma tools is the largest single piece of deferred UX work.

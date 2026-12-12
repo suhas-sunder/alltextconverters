@@ -6,6 +6,20 @@ Owner reviewed the AdSense Sites dashboard on December 12. The review notice ide
 
 The live application is still the older October production build; extensive staged code and editorial improvements (#69/#70) are not evidence of improvements on the public site. The historical search baseline and recent growth establish some real user interest but not a guaranteed approval threshold. Consult the private A1 analytics report and match settled periods, not guessed traffic. No artificial traffic, paid traffic scheme, reciprocal link schemes, fabricated dates/credentials, SEO filler, word-count targets or speculative mass page creation.
 
+## LV2 progress — the remediation is built (2026-12-12)
+The content and delivery halves of this workstream now exist as independently publishable
+packages, all +0 indexable URLs: **B** `d2233cd41edc` (one canonical URL per tool and a real
+404 — what a reviewer or crawler meets first), **C** `4e8381be50b6` (developer-facing copy
+removed from visible text and FAQPage structured data), **D** `31bc70021ba7` (−436 KB per page
+plus three real CSV defects), **E** `dfce4f30a74d` (the comma-list family differentiated by
+job — two of those three routes previously exposed a single setting each), **F**
+`4cc64782cc37` (a byte-limit checker, the task the byte counter never actually answered), and
+**A** `2f490f3028fc` (security, zero advisories). Recommended publication order A → B → C → D.
+
+None of this is live. **Re-review must wait until the content and delivery changes are published
+and verified on production**, and the request remains the owner's decision. Staged branches are
+not evidence of a maintained site.
+
 ## LV1 progress — measured 2026-12-12 (see [inventory](VALIDATED_RELEASE_INVENTORY_2026-12-12.md) §A3)
 Duplication was measured rather than assumed, so the remedy is not guesswork. Pairwise 5-gram shingle similarity of rendered visible text across all 51 built documents, shared nav and footer excluded: **0 pairs at or above 60%**; one pair at 46.2% (`/lowercase-converter/` vs `/uppercase-converter/`); 39 of 1,275 pairs (3.1%) at or above 25%. Separately every route's transform engine was executed on identical inputs and grouped by output signature: **no two routes produce identical output**. **This site is not a near-duplicate farm and wholesale consolidation is not warranted** — it would risk live URLs for no evidenced gain.
 

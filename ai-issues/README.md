@@ -1,6 +1,8 @@
 # AllTextConverters — AI issues and release planning
 
 ## Active handoff (updated December 12, 2026)
+- **Publication packages A–F are built and locally validated** (see inventory §B2): A security `2f490f3028fc`, B routing `d2233cd41edc`, C editorial `4e8381be50b6`, D tooling `31bc70021ba7`, E comma-list `dfce4f30a74d`, F byte-limit `4cc64782cc37`. +0 indexable URLs each. Recommended order A → B → C → D, then E and F. Security is **first**, on exposure not visibility.
+- **Two earlier conclusions are corrected** (inventory §B1 and §B3): security was previously recommended last, which confused visibility with risk; and the mobile CTR collapse was a measurement artifact from a 2026-11-26 search-side impression expansion, not a mobile UI defect — do not justify mobile UI work with that number.
 - **[Validated release inventory](VALIDATED_RELEASE_INVENTORY_2026-12-12.md)** — eight staged, locally validated candidates R01–R08 with exact SHAs, measured before/after evidence, the LV1 duplication and thinness measurements, disposition of all 69 open PRs, and the owner gates. Nothing pushed, nothing deployed, no hosted preview.
 - **[Client-side architecture and hosting constraints](CLIENT_SIDE_ARCHITECTURE.md)** — binding browser-local processing and free-plan requirements.
 - **[P0 AdSense low-value-content remediation](ADSENSE_LOW_VALUE_REMEDIATION_2026-12.md)** — confirmed rejection category; differentiated tool quality, live maintenance, legitimate demand and owner re-review gate. This is the first commercial priority.

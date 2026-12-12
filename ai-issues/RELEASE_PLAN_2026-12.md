@@ -4,6 +4,28 @@ Status: PROPOSED / NO PRODUCTION OR SCHEDULING AUTHORIZATION. Active successor t
 ## Immediate parallel work (now)
 A1 first-party analytics and protected URLs; A2 confirmed low-value-content remediation and live audit; A3 independent candidate preparation. A verified ownership/access failure or material security issue can be a narrow expedited owner-approved release independent of the calendar. No reason to wait until summer to make the live site reviewable. Bring existing-route trust, tool and copy fixes forward; split final editorial patch into applicable portions and later features. AdSense review itself is an owner/account decision; no guaranteed acceptance. Keep ads disabled.
 
+## Publication packages (updated December 12, 2026)
+Built from **isolated per-candidate deltas** applied to current main, not by combining candidate SHAs, and each validated as its own tree on Node v22.23.5. All +0 indexable URLs. See [VALIDATED_RELEASE_INVENTORY_2026-12-12.md](VALIDATED_RELEASE_INVENTORY_2026-12-12.md) §B2.
+
+| Package | SHA | Contents | Advisories |
+|---|---|---|---|
+| A security | `2f490f3028fc` | pdfjs 6.5.438, react-router 8.5.4, dompurify 3.5.1, xmldom 0.8.15 | **0 / 0** |
+| B routing | `d2233cd41edc` | one canonical URL per tool, real 404, 1-hop aliases, hydration, text fidelity | — |
+| C editorial | `4e8381be50b6` | developer-facing copy removed from visible text and FAQPage JSON-LD | — |
+| D tooling | `31bc70021ba7` | −436 KB/page, counter PDF pagination, file-read race, three CSV defects | — |
+| E comma-list | `dfce4f30a74d` | the three comma routes differentiated by the job each does | — |
+| F byte-limit | `4cc64782cc37` | byte-limit checker on /byte-counter/ | — |
+
+**Order: A → B → C → D, then E and F.** Security is first on exposure and risk. The earlier
+recommendation to publish security last, on the grounds it is invisible to visitors, is
+withdrawn. B is second because any crawler or reviewer meets the URL contract before it meets
+content; C third so a reviewer on a corrected URL also reads corrected copy.
+
+**Only Package B needs a hosted preview.** It is the one package whose behaviour depends on the
+host's redirect engine and 404 handling. A, C, D, E and F change no routing and are fully
+covered locally. No existing immutable preview is reusable as acceptance here, because none was
+built from these SHAs.
+
 ## Candidate status (updated December 12, 2026)
 Eight candidates are built and locally validated; see [VALIDATED_RELEASE_INVENTORY_2026-12-12.md](VALIDATED_RELEASE_INVENTORY_2026-12-12.md) for manifests, measurements and gates. All are +0 indexable URLs. Nothing is pushed, deployed or hosted-validated.
 
