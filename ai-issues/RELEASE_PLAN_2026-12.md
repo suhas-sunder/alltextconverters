@@ -1,3 +1,7 @@
+> **ACTIVE CALENDAR SUPERSEDED BY THE 2026-12-13 FREEZE.** The R01–R21 provisional calendar
+> below is retained as historical evidence. The authoritative release composition and schedule is
+> [FINAL_ACCEPTANCE_AND_RELEASE_FREEZE_2026-12-13.md](FINAL_ACCEPTANCE_AND_RELEASE_FREEZE_2026-12-13.md) §7.
+
 # Rolling release plan — December 2026 onward
 Status: PROPOSED / NO PRODUCTION OR SCHEDULING AUTHORIZATION. Active successor to November dates and the previous long calendar. Build and bank ahead; publish in coherent monitored slices. Dates are targets (Toronto), not promises; use relative order if past. Owner may authorize faster zero-new-indexable corrections and may approve standing release authority separately. Existing integration PRs are evidence, never merge them wholesale. See REMAINING_BUILDOUT_2026-12.md and exact prior inventories linked there.
 
