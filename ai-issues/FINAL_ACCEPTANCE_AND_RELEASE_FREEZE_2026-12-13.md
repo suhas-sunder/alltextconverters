@@ -14,9 +14,9 @@ Read [AD-PLACEHOLDER-SAFETY.md](AD-PLACEHOLDER-SAFETY.md) and
 | | |
 |---|---|
 | Integration branch | `release/INT` |
-| **Full HEAD** | **`ad4f24f913bf0f1dd2b8f6b83b6eeba2fc7dcd0a`** |
+| **Full HEAD** | **`ad4f24f913bf62a57ada78c2aa2410fe940fa35c`** |
 | Commits on Package G (`2d1ffc6cf992`) | **32** |
-| New critical-fix package | `release/PKG-H` — **`5d5a0db4a8009f6c25ff7b7ae1bc4b6d1c8d85ba`**, on Package A |
+| New critical-fix package | `release/PKG-H` — **`5d5a0db4a8006794a4f9d43c7286ab5c5b6c8ce3`**, on Package A |
 | Documentation-only main | `f78de9fb9933724400977330ad5cd7212b6c0303` → this commit |
 | Published Netlify deploy | `6ad02cf1071723e19c0b2ecd`, 2026-10-15 — **unchanged** |
 
