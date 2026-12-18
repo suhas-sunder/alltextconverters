@@ -101,8 +101,8 @@ export function textToCommaSeparatedList(
     }
 
     if (opts.quoteItems) {
-      // Basic JSON/CSV-style double quotes escaping
-      const escaped = value.replace(/"/g, '\"');
+      // Double embedded quotes for CSV.
+      const escaped = value.replace(/"/g, '""');
       value = `"${escaped}"`;
     }
 

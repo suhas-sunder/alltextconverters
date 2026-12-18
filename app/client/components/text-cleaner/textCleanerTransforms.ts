@@ -27,7 +27,7 @@ export function cleanText(
   let text = input ?? "";
 
   // 1) Remove zero-width characters (common copy-paste artifacts)
-  const zeroWidthRe = /[\u200B-\u200D\uFEFF]/g;
+  const zeroWidthRe = /[\u200B\uFEFF]/g;
   const zwCount = countMatches(text, zeroWidthRe);
   if (zwCount > 0) {
     text = text.replace(zeroWidthRe, "");

@@ -176,3 +176,53 @@ test("shared size policy covers normal, warning, hard-limit, and preview thresho
   assert.equal(assessInputSize("a".repeat(5 * 1024 * 1024 + 1)).level, "blocked");
   assert.equal(INPUT_SIZE_POLICY.previewRows, 200);
 });
+
+test("CSV empty fields survive import without adding a record on export", async () => {
+  const { parseCsv, serializeCsv } = await importTypeScript("app/client/text/csv.ts");
+  assert.deepEqual(parseCsv('""\n""').rows, [[""], [""]]);
+  assert.equal(serializeCsv([["Empty"], [""]]), 'Empty\r\n""\r\n');
+  assert.equal(serializeCsv([["", ""]]), ",\r\n");
+  assert.equal(serializeCsv([], { bom: true }), "");
+});
+
+test("delimiter detection ignores punctuation and escaped quotes inside fields", async () => {
+  const { parseCsv } = await importTypeScript("app/client/text/csv.ts");
+  const result = parseCsv('"Toronto, ON";"Montreal, QC"');
+  assert.equal(result.delimiter, ";");
+  assert.deepEqual(result.rows, [["Toronto, ON", "Montreal, QC"]]);
+});
+
+test("spreadsheet protection handles leading controls, spaces and fullwidth operators", async () => {
+  const { hasSpreadsheetFormulaRisk, escapeSpreadsheetFormula } = await importTypeScript("app/client/text/csv.ts");
+  for (const v of [" =1", "\0+1", "\t-2", "\r@x", "=1", "+1", "-1", "@x", "＝1", "＋1", "－1", "＠x"]) {
+    assert.ok(hasSpreadsheetFormulaRisk(v));
+    assert.equal(escapeSpreadsheetFormula(v), "'" + v);
+  }
+  for (const v of ["", "text", "a+b", "'=x"]) assert.equal(escapeSpreadsheetFormula(v), v);
+});
+
+test("cleaner retains emoji and language joiners", async () => {
+  const { cleanText } = await importTypeScript("app/client/components/text-cleaner/textCleanerTransforms.ts");
+  const value = "👨‍👩‍👧‍👦 می\u200cروم क्‍ष";
+  assert.equal(cleanText("\u200b" + value + "\ufeff").output, value);
+});
+
+test("space cleanup respects line breaks and measures edits", async () => {
+  const { removeExtraSpaces } = await importTypeScript("app/client/components/remove-extra-spaces/removeExtraSpacesTransforms.ts");
+  const source = "a  b\r\nc\t👨‍👩‍👧‍👦\u200b";
+  assert.equal(removeExtraSpaces(source, { preserveLineBreaks: true }).output, "a b\nc 👨‍👩‍👧‍👦");
+  assert.deepEqual(removeExtraSpaces(source, { preserveLineBreaks: false }), {
+    output: "a b c 👨‍👩‍👧‍👦",
+    stats: { collapsedRuns: 1, removedZeroWidth: 1, replacedTabs: 1, preserveLineBreaks: false },
+  });
+});
+
+test("quoted list items escape embedded quotes for round trips", async () => {
+  const { textToCommaSeparatedList } = await importTypeScript("app/client/components/text-to-comma-separated-list/textToCommaSeparatedListTransforms.ts");
+  const { parseCsv } = await importTypeScript("app/client/text/csv.ts");
+  const { output } = textToCommaSeparatedList('He said "x"\nAlice', {
+    quoteItems: true, splitMode: "lines", spaceAfterComma: false, trimItems: true, ignoreEmpty: false,
+  });
+  assert.equal(output, '"He said ""x""","Alice"');
+  assert.deepEqual(parseCsv(output).rows, [['He said "x"', "Alice"]]);
+});
