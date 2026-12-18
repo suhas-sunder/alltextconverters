@@ -157,3 +157,20 @@ test("search presentation covers canonical indexable tools with unique metadata 
     }
   }
 });
+
+test("Inter is served from the site with all fourteen subsets and its licence", async () => {
+  const dir = new URL("build/client/fonts/inter/", root);
+  const files = (await readdir(dir)).filter(name => name.endsWith(".woff2"));
+  assert.equal(files.length, 14);
+  assert.match(await read("build/client/fonts/inter/OFL.txt"), /SIL OPEN FONT LICENSE Version 1\.1/i);
+  const css = await read("app/inter.css");
+  for (const file of files) {
+    assert.ok(css.includes("/fonts/inter/" + file));
+    assert.equal((await readFile(new URL(file, dir))).subarray(0, 4).toString(), "wOF2");
+  }
+  const config = await read("app/site-config.ts");
+  for (const route of [...extractPaths(config, "indexablePaths"), ...extractPaths(config, "noindexCanonicalPaths")]) {
+    const html = await read("build/client" + (route === "/" ? "" : route) + "/index.html");
+    assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com|Poppins/);
+  }
+});

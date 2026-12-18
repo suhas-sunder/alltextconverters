@@ -31,7 +31,7 @@ export function AboutFaq() {
   return (
     <section className="bg-white border border-gray-200 rounded-2xl shadow-md p-6 sm:p-8 space-y-6">
       <div className="space-y-2">
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-[Poppins] text-center">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 text-center">
           FAQ
         </h2>
         <p className="text-slate-700 text-center max-w-3xl mx-auto">
