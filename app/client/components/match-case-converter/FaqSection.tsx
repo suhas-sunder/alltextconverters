@@ -40,7 +40,7 @@ export function FaqSection() {
       className="bg-white border border-gray-200 rounded-xl shadow-lg px-6 sm:px-8 py-8 space-y-5"
     >
       <div className="text-center space-y-2">
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 font-[Poppins]">
+        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
           FAQ
         </h2>
         <p className="text-sm text-slate-600 leading-6 max-w-2xl mx-auto">

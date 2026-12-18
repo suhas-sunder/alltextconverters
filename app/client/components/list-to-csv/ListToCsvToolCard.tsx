@@ -74,7 +74,7 @@ export function ListToCsvToolCard() {
   return (
     <section className="space-y-5 rounded-xl border border-gray-200 bg-white px-5 pb-7 pt-5 shadow-lg sm:px-8">
       <div className="text-center">
-        <h1 className="font-[Poppins] text-2xl font-extrabold sm:text-3xl">List to CSV Converter</h1>
+        <h1 className="text-2xl font-extrabold sm:text-3xl">List to CSV Converter</h1>
         <p className="mt-1 text-sm text-slate-600">Make a one-column CSV with one record per line. Commas and quotes inside values are escaped for import.</p>
       </div>
       <div className="grid gap-4 lg:grid-cols-2">

@@ -1,9 +1,10 @@
 @import "tailwindcss";
-/* 
+@import "./inter.css";
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-} */
+}
 
 html,
 body {
@@ -28,4 +29,10 @@ body {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Keep the full support address readable in narrow layouts. */
+a[href^="mailto:"] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }

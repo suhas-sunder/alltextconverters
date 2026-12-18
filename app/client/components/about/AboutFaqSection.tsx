@@ -16,7 +16,7 @@ const faqs = [
 export function AboutFaqSection() {
   return (
     <section className="bg-white border border-gray-200 rounded-2xl shadow-md p-6 sm:p-8 space-y-6">
-      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-[Poppins]">
+      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
         FAQ
       </h2>
       <ul className="space-y-3 text-slate-700">

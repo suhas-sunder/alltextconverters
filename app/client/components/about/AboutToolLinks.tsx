@@ -14,7 +14,7 @@ const links = [
 export function AboutToolLinks() {
   return (
     <section className="bg-white border border-gray-200 rounded-2xl shadow-md p-6 sm:p-8 space-y-5">
-      <h2 className="text-2xl sm:text-3xl font-bold font-[Poppins] text-slate-900">
+      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
         Popular tools on the site
       </h2>
 

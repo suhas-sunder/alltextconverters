@@ -43,7 +43,7 @@ export function FaqSection() {
 
   return (
     <section id="faq" className="mt-12 bg-white border border-gray-200 rounded-2xl shadow-md p-6 sm:p-8 space-y-6">
-      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-[Poppins] text-center">
+      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 text-center">
         Frequently Asked Questions
       </h2>
 
