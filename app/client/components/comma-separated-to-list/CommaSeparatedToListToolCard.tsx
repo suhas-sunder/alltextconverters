@@ -31,7 +31,11 @@ export function CommaSeparatedToListToolCard({ input, setInput }: Props) {
     setErrorMsg(null);
     setInfoMsg(null);
 
-    const { items, output } = commaSeparatedToList(input);
+    const { items, output, error } = commaSeparatedToList(input);
+    if (error) {
+      setErrorMsg(error);
+      return;
+    }
     setInput(output);
 
     if (items.length === 0) {
